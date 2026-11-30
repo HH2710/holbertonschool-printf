@@ -1,4 +1,5 @@
-#include
+#include <unistd.h>
+#include <main.h>
 
 int print_string(char *str)
 
