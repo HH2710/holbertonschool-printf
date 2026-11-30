@@ -37,7 +37,7 @@ gcc -Wall -Werror -Wextra -pedantic -std=gnu89 -Wno-format *.c
 |-------------|--------------------------------------|
 | `main.h`    | Prototypes and includes              |
 | `_printf.c` | Main function and format parsing     |
-| `...`       | (describe your other files)          |
+| `...`       | others files in the futures          |
 
 ## Constraints
 
