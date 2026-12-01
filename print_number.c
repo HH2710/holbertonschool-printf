@@ -1,8 +1,13 @@
 #include "unistd.h"
 #include "main.h"
 
+/**
+ * print_number - prints an integer
+ * @n: the integer to print
+ *
+ * Return: the number of characters printed
+ */
 int print_number(int n)
-
 {
 
     long num = n;
