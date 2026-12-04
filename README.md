@@ -1,49 +1,68 @@
 # _printf
 
-A custom implementation of the C standard library `printf` function, built as a group project.
+This is our own printf function in C, made for Holberton School.
+We are 2 in the project: Hugo and Haroun.
 
-## Description
+## What it does
 
-`_printf` writes formatted output to stdout. It parses a format string, handles variadic arguments with `stdarg.h`, and returns the number of characters printed (excluding the terminating null byte).
+`_printf` prints a text on the screen and returns the number of characters
+printed. When it finds a `%`, it looks at the next letter:
 
-## Prototype
+* `%c` prints a character
+* `%s` prints a string (if the string is NULL, it prints `(null)`)
+* `%%` prints a `%`
+* `%d` and `%i` print a number
 
-```c
-int _printf(const char *format, ...);
-```
+If format is NULL, or if the format ends with only a `%`, it returns -1.
 
-## Compilation
+## How to compile
 
-Compiled on Ubuntu 20.04 LTS with:
-
-```
+```sh
 gcc -Wall -Werror -Wextra -pedantic -std=gnu89 -Wno-format *.c
 ```
-## Supported conversion specifiers
 
-| Specifier  | Description                |
-|------------|----------------------------|
-| `%c`       | Character                  |
-| `%s`       | String                     |
-| `%%`       | Percent sign               |
-| `%d`, `%i` | Signed integer             |
-| `%u`       | Unsigned integer           |
-| `%o`       | Octal                      |
-| `%x`, `%X` | Hexadecimal                |
+There is no main in the root of the project, because the checker uses its own
+main. Our tests are in the test folder.
+
+## Example
+
+```c
+_printf("Hello %s, you are %d years old%c\n", "Bob", 20, '!');
+```
+
+Output:
+
+```
+Hello Bob, you are 20 years old!
+```
+
+## Flowchart
+
+We made the flowchart with draw.io:
+
+![Flowchart of _printf](flowchart.drawio.svg)
 
 ## Files
 
-| File        | Description                          |
-|-------------|--------------------------------------|
-| `main.h`    | Prototypes and includes              |
-| `_printf.c` | Main function and format parsing     |
-| `...`       | others files in the futures          |
+* `main.h`: the prototypes of our functions
+* `_printf.c`: the main function, it reads the format
+* `_putchar.c`: prints one character with write
+* `print_string.c`: prints a string
+* `print_number.c`: prints a number
+* `flowchart.drawio.svg`: our flowchart (draw.io file)
+* `test/`: our tests (0-main.c for task 0, 1-main.c for task 1)
 
-## Constraints
+## Tests
 
-- The Betty style
-- No global variables
-- A maximum of 5 functions per file
-- The allowed functions are: `write`, `malloc`, `free`, `va_start`, `va_end`, `va_copy`, `va_arg`
+We compare our `_printf` with the real `printf`. The two lengths must be the
+same.
 
-For unspecified edge cases, behavior follows the standard `printf`.
+```sh
+gcc -Wall -Werror -Wextra -pedantic -std=gnu89 -Wno-format *.c test/1-main.c -o test1
+./test1
+```
+
+## Authors
+
+* Hugo LAFOUGERE-LARROQUE
+* Haroun HASSAN MOHAMED
